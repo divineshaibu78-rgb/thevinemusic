@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0f0c"><meta name="description" content="The Vine Music — discover and stream music on Audius.">
+  <title>The Vine Music — Stream. Discover. Download.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" data-tab="home"><span class="brand-mark">❧</span><span>The Vine Music</span></a>
+    <p class="nav-label">LIBRARY</p>
+    <nav class="side-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-tab="home"><span>⌂</span>Home</button>
+      <button class="nav-link" data-tab="search"><span>⌕</span>Search</button>
+      <button class="nav-link" data-tab="downloads"><span>↓</span>Downloads</button>
+      <button class="nav-link" data-tab="favorites"><span>♡</span>Favorites</button>
+    </nav>
+    <div class="sidebar-note"><span class="pulse"></span> Find your next favorite sound.</div>
+    <div class="sidebar-foot">Independent sound, growing together.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">YOUR SOUND, YOUR SPACE</p><h1 id="greeting">Discover music</h1></div>
+      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Tracks, artists, genres..." autocomplete="off"><kbd>/</kbd></label>
+    </header>
+    <section id="featuredSection" class="featured-section">
+      <div class="section-heading"><div><p class="eyebrow">FRESH FROM THE COMMUNITY</p><h2>On the vine <span>✳</span></h2></div><span class="live-pill"><i></i> TRENDING NOW</span></div>
+      <div id="featured" class="featured"><div class="featured-copy"><span class="eyebrow">THE VINE MUSIC SELECTS</span><h2>Good music<br>finds its way.</h2><p>Explore sounds worth sharing, from artists around the world.</p></div><div class="featured-art">❧</div></div>
+    </section>
+    <section id="homeSection" class="content-section">
+      <div class="section-heading"><div><p class="eyebrow">A LITTLE SOMETHING FOR YOUR EARS</p><h2>Explore tracks</h2></div><span id="trackCount" class="muted">Loading music…</span></div>
+      <div id="trackGrid" class="track-grid"></div>
+    </section>
+    <section id="listSection" class="content-section">
+      <div class="section-heading"><div><p class="eyebrow">FOLLOW THE SOUND</p><h2 id="listTitle">All tracks</h2></div></div>
+      <div class="table-wrap"><table><thead><tr><th>TRACK</th><th>ARTIST</th><th>GENRE</th><th>PLAY</th><th>LIKE</th><th>GET</th></tr></thead><tbody id="trackRows"><tr><td colspan="6" class="empty">Finding your soundtrack…</td></tr></tbody></table></div>
+      <p id="statusMessage" class="status-message" role="status"></p>
+    </section>
+  </main>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="nav-link active" data-tab="home"><span>⌂</span>Home</button><button class="nav-link" data-tab="search"><span>⌕</span>Search</button><button class="nav-link" data-tab="downloads"><span>↓</span>Downloads</button><button class="nav-link" data-tab="favorites"><span>♡</span>Favorites</button>
+  </nav>
+  <section class="player" aria-label="Audio player">
+    <div class="now-playing"><div id="playerArt" class="player-art">❧</div><div class="now-meta"><strong id="playerTitle">Choose a track</strong><span id="playerArtist">Your next favorite is waiting</span></div><a id="playerTrackLink" class="track-source" href="#" target="_blank" rel="noopener">via Audius</a></div>
+    <div class="player-center"><div class="player-controls"><button id="shuffleBtn" class="icon-btn" aria-label="Shuffle">⤨</button><button id="prevBtn" class="icon-btn" aria-label="Previous">|◀</button><button id="playBtn" class="play-main" aria-label="Play">▶</button><button id="nextBtn" class="icon-btn" aria-label="Next">▶|</button></div><div class="timeline"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="100" value="0" aria-label="Seek"><span id="duration">0:00</span></div></div>
+    <div class="player-extra"><span class="volume-icon">◖</span><input id="volumeBar" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volume"><button id="quickDownload" class="icon-btn download-quick" aria-label="Download current track" disabled>↓</button></div>
+    <audio id="audio" preload="none"></audio>
+  </section>
+</body>
+</html>
